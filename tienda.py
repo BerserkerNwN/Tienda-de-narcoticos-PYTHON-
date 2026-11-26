@@ -31,7 +31,7 @@ class Tienda:
     @classmethod
     def crear_productos(cls):
         nombre_producto_usuario = input("Digite el nombre de un narcotico: ")
-        precio_producto_usuario = int(input("Digite el precio del narcotico: "))
+        precio_producto_usuario = float(input("Digite el precio del narcotico: "))
         cls(nombre_producto_usuario, precio_producto_usuario)
 
     @classmethod
@@ -42,6 +42,19 @@ class Tienda:
             if producto.id == id_buscar:
                 cls.productos.remove(producto)
                 print(f"Producto: {producto.nombre_producto} eliminado")
+                return
+        else:
+            print("Producto no encontrado con ese ID")
+
+    @classmethod
+    def cambiar_precio(cls):
+        id_buscar = int(input("Digite el ID del producto a cambiar el precio: "))
+        
+        for producto in cls.productos:
+            if producto.id == id_buscar:
+                precio_usuario = float(input("Digite el nuevo precio: "))
+                print(f"El producto {producto.nombre_producto} tiene un nuevo precio de: {precio_usuario}")
+                producto.precio_producto =precio_usuario
                 return
         else:
             print("Producto no encontrado con ese ID")
@@ -98,7 +111,8 @@ class Tienda:
                 3 para guardar en la base de datos: 
                 4 para cargar los productos:
                 5 para eliminar un producto: 
-                6 para salir: 
+                6 para cambiar el precio de un producto: 
+                7 para salir: 
                 elija :D :   """))
 
                 match opcion:
@@ -113,6 +127,8 @@ class Tienda:
                     case 5:
                         cls.eliminar_productos()
                     case 6:
+                        cls.cambiar_precio()
+                    case 7:
                         print("Hasta luego!!")
                         break
                     case _:

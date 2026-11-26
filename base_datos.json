@@ -1,12 +1,12 @@
 [
     {
         "nombre": "marihuanita",
-        "precio": 3500,
+        "precio": 70000.0,
         "id": 1
     },
     {
         "nombre": "tussi",
-        "precio": 10000,
+        "precio": 3500.7,
         "id": 2
     },
     {
