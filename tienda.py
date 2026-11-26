@@ -7,15 +7,25 @@ ruta_archivo = os.path.join(carpeta_actual, "base_datos.json")
 class Tienda:
     productos = []
     puede_cargarse = True
+    ultimo_id = 0
 
-    def __init__(self, nombre_producto, precio_producto):
+    def __init__(self, nombre_producto, precio_producto, id_producto=None):
         self.nombre_producto = nombre_producto
         self.precio_producto = precio_producto
         Tienda.productos.append(self)
 
+        if id_producto is None:
+            Tienda.ultimo_id += 1
+            self.id = Tienda.ultimo_id
+        else:
+            self.id = id_producto
+            if id_producto > Tienda.ultimo_id:
+                Tienda.ultimo_id = id_producto
+
     def ver_info(self):
         print(f"Nombre: {self.nombre_producto}")
         print(f"Precio: {self.precio_producto}")
+        print(f"ID: {self.id}")
         print("-"*20)
 
     @classmethod
@@ -23,6 +33,18 @@ class Tienda:
         nombre_producto_usuario = input("Digite el nombre de un narcotico: ")
         precio_producto_usuario = int(input("Digite el precio del narcotico: "))
         cls(nombre_producto_usuario, precio_producto_usuario)
+
+    @classmethod
+    def eliminar_productos(cls):
+        id_buscar = int(input("Digite el ID del producto: "))
+
+        for producto in cls.productos:
+            if producto.id == id_buscar:
+                cls.productos.remove(producto)
+                print(f"Producto: {producto.nombre_producto} eliminado")
+                return
+        else:
+            print("Producto no encontrado con ese ID")
 
     @classmethod
     def ver_infos(cls):
@@ -33,12 +55,13 @@ class Tienda:
     def a_diccionario(self):
         return{
             "nombre": self.nombre_producto,
-            "precio": self.precio_producto
+            "precio": self.precio_producto,
+            "id": self.id
         }
 
     @classmethod
     def desde_diccionario(cls, producto):
-        return cls(producto["nombre"],producto["precio"])
+        return cls(producto["nombre"],producto["precio"],producto.get("id"))
 
     @classmethod
     def desde_JSON(cls):
@@ -49,7 +72,7 @@ class Tienda:
                 datos = json.load(archivo)
                 cls.productos.clear()
                 for producto in datos:
-                    cls(producto["nombre"],producto["precio"])
+                    cls.desde_diccionario(producto)
                 cls.puede_cargarse = False
         except (FileNotFoundError, json.JSONDecodeError):
             cls.productos = []
@@ -74,7 +97,8 @@ class Tienda:
                 2 para ver informacion de los productos: 
                 3 para guardar en la base de datos: 
                 4 para cargar los productos:
-                5 para salir: 
+                5 para eliminar un producto: 
+                6 para salir: 
                 elija :D :   """))
 
                 match opcion:
@@ -87,7 +111,9 @@ class Tienda:
                     case 4:
                         cls.desde_JSON()
                     case 5:
-                        print("Hasta luego!")
+                        cls.eliminar_productos()
+                    case 6:
+                        print("Hasta luego!!")
                         break
                     case _:
                         print("ERROR")

@@ -1,18 +1,32 @@
 [
     {
         "nombre": "marihuanita",
-        "precio": 3500
+        "precio": 3500,
+        "id": 1
     },
     {
         "nombre": "tussi",
-        "precio": 10000
+        "precio": 10000,
+        "id": 2
     },
     {
         "nombre": "bazuco",
-        "precio": 500
+        "precio": 500,
+        "id": 3
     },
     {
         "nombre": "dextrometorfano",
-        "precio": 5000
+        "precio": 5000,
+        "id": 4
+    },
+    {
+        "nombre": "metanfetamina",
+        "precio": 3500,
+        "id": 6
+    },
+    {
+        "nombre": "salvia",
+        "precio": 50000,
+        "id": 7
     }
 ]
